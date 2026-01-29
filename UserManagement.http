@@ -1,0 +1,47 @@
+@UserManagement_HostAddress = https://localhost:7290
+
+GET {{UserManagement_HostAddress}}/api/users?pageIndex=1&pageSize=10
+
+###
+
+POST {{UserManagement_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "Email":"admin5@gmail.com",
+  "Password":"admin123",
+  "Username":"toannnn",
+  "RoleIds": [2] 
+}
+
+###
+
+POST {{UserManagement_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "admin123"
+}
+
+###
+
+@id=1
+GET {{UserManagement_HostAddress}}/api/users/{id:int}?id={{id}}
+
+###
+
+GET {{UserManagement_HostAddress}}/api/users/{{id}}
+
+###
+
+PUT {{UserManagement_HostAddress}}/api/users/{{id}}
+Content-Type: application/json
+{
+  "Id" :6,
+  "Email":"admin6@gmail.com",
+  "Password":"admin123",
+  "Username":"toannnnn",
+  "RoleIds": [1] 
+}
+###
